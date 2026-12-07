@@ -30,6 +30,7 @@ export default function VigiaSidebar({ usuario, pathname, onSalir }) {
   const inicial = nombre.trim().charAt(0).toUpperCase() || "V";
   const enDashboard = pathname === "/dashboard";
   const enBrigadas = pathname.startsWith("/brigadas");
+  const enRecursos = pathname.startsWith("/recursos");
   const enIncidentes = pathname.startsWith("/incidentes") || pathname.startsWith("/emergencia");
   const enUsuarios = pathname.startsWith("/usuarios");
   const esCiudadanoVista = rol === "CIUDADANO" || rolActivo === "CIUDADANO";
@@ -146,6 +147,16 @@ export default function VigiaSidebar({ usuario, pathname, onSalir }) {
                 </Link>
               </li>
             )}
+
+            {OPERATIVOS.includes(rol) && (
+              <li>
+                <Link to="/recursos" className={`vg-nav-enlace${enRecursos ? " activo" : ""}`} onClick={() => setSidebarAbierto(false)} title={colapsado ? "Recursos y Estaciones" : undefined} aria-current={enRecursos ? "page" : undefined}>
+                  <span className="vg-nav-numero">3</span>
+                  <Icono nombre="estacion" tamano={18} />
+                  <span className="vg-nav-texto">Recursos y Estaciones</span>
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
 
@@ -161,7 +172,7 @@ export default function VigiaSidebar({ usuario, pathname, onSalir }) {
               <ul className="vg-nav-lista">
                 <li>
                   <Link to="/usuarios" className={`vg-nav-enlace${enUsuarios ? " activo" : ""}`} onClick={() => setSidebarAbierto(false)} title={colapsado ? "Usuarios" : undefined} aria-current={enUsuarios ? "page" : undefined}>
-                    <span className="vg-nav-numero">3</span>
+                    <span className="vg-nav-numero">4</span>
                     <Icono nombre="usuario" tamano={18} />
                     <span className="vg-nav-texto">Usuarios</span>
                   </Link>

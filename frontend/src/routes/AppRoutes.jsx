@@ -15,6 +15,9 @@ import IncendiosAsignadosPage from "../pages/brigadas/IncendiosAsignadosPage";
 import DashboardPage from "../pages/dashboard/DashboardPage";
 import { IncidentesPage } from "../pages/incidentes/IncidentesPage";
 import ReporteAtencionEstacionesPage from "../pages/reportes/ReporteAtencionEstacionesPage";
+import RecursosEstacionesPage from "../pages/recursos/RecursosEstacionesPage";
+import FrmRegEstacion from "../pages/recursos/frmRegEstacion";
+import FrmRegUnidadRecurso from "../pages/recursos/FrmRegUnidadRecurso";
 
 function PantallaCarga() {
   return <p className="cuenta estado-pantalla">Comprobando sesión…</p>;
@@ -69,6 +72,39 @@ export default function AppRoutes() {
 
       <Route path="/incidentes" element={<IncidentesPage />} />
       <Route path="/emergencia" element={<IncidentesPage />} />
+
+      <Route
+        path="/recursos"
+        element={
+          <RutaPrivada roles={ROLES_OPERATIVOS}>
+            <RecursosEstacionesPage />
+          </RutaPrivada>
+        }
+      />
+      <Route
+        path="/recursos/nueva"
+        element={
+          <RutaPrivada soloAdmin>
+            <FrmRegEstacion />
+          </RutaPrivada>
+        }
+      />
+      <Route
+        path="/recursos/consultar"
+        element={
+          <RutaPrivada roles={ROLES_OPERATIVOS}>
+            <RecursosEstacionesPage />
+          </RutaPrivada>
+        }
+      />
+      <Route
+        path="/recursos/unidades/nueva"
+        element={
+          <RutaPrivada soloAdmin>
+            <FrmRegUnidadRecurso />
+          </RutaPrivada>
+        }
+      />
 
       <Route
         path="/reportes/atencion-estaciones"

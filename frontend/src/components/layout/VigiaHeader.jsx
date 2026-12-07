@@ -8,6 +8,9 @@ const TITULOS = [
   ["/brigadas/consultar", "Consulta de Brigadas"],
   ["/brigadas/incendios", "Incendios Asignados"],
   ["/brigadas", "Brigadas"],
+  ["/recursos/unidades/nueva", "Registrar unidad o recurso"],
+  ["/recursos/nueva", "Registrar estación"],
+  ["/recursos", "Recursos y Estaciones"],
   ["/usuarios", "Gestión de Usuarios"],
   ["/incidentes", "Incidentes"],
   ["/emergencia", "Reportar Incendio"],
@@ -27,10 +30,11 @@ function tituloDeRuta(pathname) {
 
 export default function VigiaHeader({ pathname, usuario }) {
   const navigate = useNavigate();
-  const { setSidebarAbierto } = useVigia();
+  const { setSidebarAbierto, busqueda, setBusqueda } = useVigia();
   const titulo = tituloDeRuta(pathname);
   const nombre = usuario?.persona?.nombres || usuario?.nombre_usuario || "Operador";
   const inicial = nombre.trim().charAt(0).toUpperCase() || "V";
+  const enRecursos = pathname.startsWith("/recursos");
 
   return (
     <header className="vg-header">
@@ -48,6 +52,28 @@ export default function VigiaHeader({ pathname, usuario }) {
       </div>
 
       <div className="vg-header-der">
+        {enRecursos && (
+          <label className="vg-buscar">
+            <Icono nombre="buscar" tamano={16} />
+            <input
+              type="search"
+              value={busqueda}
+              onChange={(evento) => setBusqueda(evento.target.value)}
+              placeholder="Buscar estación, unidad o recurso…"
+              aria-label="Buscar estación, unidad o recurso"
+            />
+            {busqueda && (
+              <button
+                type="button"
+                className="vg-buscar-limpiar"
+                onClick={() => setBusqueda("")}
+                aria-label="Limpiar búsqueda"
+              >
+                <Icono nombre="cerrar" tamano={14} />
+              </button>
+            )}
+          </label>
+        )}
         <button type="button" className="vg-icono-boton vg-campana" onClick={() => navigate("/cuenta")} aria-label="Mi cuenta">
           <span className="vg-avatar vg-avatar-boton">{inicial}</span>
         </button>
