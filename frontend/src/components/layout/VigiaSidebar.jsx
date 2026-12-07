@@ -155,6 +155,12 @@ export default function VigiaSidebar({ usuario, pathname, onSalir }) {
                   <Icono nombre="estacion" tamano={18} />
                   <span className="vg-nav-texto">Recursos y Estaciones</span>
                 </Link>
+                {enRecursos && (
+                  <ul className="inc-nav-submenu" aria-label="Recursos">
+                    <li><Link to="/recursos/consultar" className={`inc-nav-subitem${pathname === "/recursos/consultar" ? " activo" : ""}`} onClick={() => setSidebarAbierto(false)}><Icono nombre="historial" tamano={15} /><span className="inc-nav-subtexto">Consulta</span></Link></li>
+                    <li><Link to="/recursos/inventario" className={`inc-nav-subitem${pathname === "/recursos/inventario" ? " activo" : ""}`} onClick={() => setSidebarAbierto(false)}><Icono nombre="paquete" tamano={15} /><span className="inc-nav-subtexto">Inventario por recurso</span></Link></li>
+                  </ul>
+                )}
               </li>
             )}
           </ul>

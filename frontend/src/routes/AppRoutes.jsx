@@ -17,7 +17,9 @@ import { IncidentesPage } from "../pages/incidentes/IncidentesPage";
 import ReporteAtencionEstacionesPage from "../pages/reportes/ReporteAtencionEstacionesPage";
 import RecursosEstacionesPage from "../pages/recursos/RecursosEstacionesPage";
 import FrmRegEstacion from "../pages/recursos/frmRegEstacion";
-import FrmRegUnidadRecurso from "../pages/recursos/FrmRegUnidadRecurso";
+import FrmRegUnidadRecurso from "../pages/recursos/frmRegUnidadRecurso";
+import ConsultaRecursosPage from "../pages/recursos/ConsultaRecursosPage";
+import InventarioRecursosPage from "../pages/recursos/InventarioRecursosPage";
 
 function PantallaCarga() {
   return <p className="cuenta estado-pantalla">Comprobando sesión…</p>;
