@@ -2,24 +2,33 @@
 
 from flask import jsonify, request, Response
 
-from app.services import reportes_atencion_archivos, reportes_atencion_service
+from app.services import reportes_atencion_archivos, reportes_atencion_service, reportes_service
+from app.services.estaciones_service import ErrorModulo
 
 
-class ErrorModulo(Exception):
-    def __init__(self, mensaje, campo=None, codigo=400):
-        super().__init__(mensaje)
-        self.mensaje = mensaje
-        self.campo = campo
-        self.codigo = codigo
+def bajas():
+    try:
+        filas = reportes_service.consultar_bajas(request.args)
+    except ErrorModulo as exc:
+        return jsonify({"error": exc.mensaje, "campo": exc.campo}), exc.codigo
+
+    if str(request.args.get("formato", "")).lower() == "csv":
+        return Response(
+            "\ufeff" + reportes_service.a_csv(filas),
+            mimetype="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="reporte_bajas.csv"',
+                "Cache-Control": "no-store",
+            },
+        )
+    return jsonify({"resumen": reportes_service.resumen_bajas(filas), "bajas": filas})
 
 
 def atencion_estaciones():
     try:
         datos = reportes_atencion_service.consultar(request.args)
-    except Exception as exc:
-        if hasattr(exc, "mensaje"):
-            return jsonify({"error": exc.mensaje, "campo": getattr(exc, "campo", None)}), getattr(exc, "codigo", 400)
-        raise
+    except ErrorModulo as exc:
+        return jsonify({"error": exc.mensaje, "campo": exc.campo}), exc.codigo
 
     formato = str(request.args.get("formato", "")).strip().lower()
     if formato in ("pdf", "excel", "xlsx"):

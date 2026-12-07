@@ -17,25 +17,8 @@ from app.models.gestion_recursos import EstacionIncidente
 from app.models.incidente import Incidente
 from app.models.incidente_brigada import IncidenteBrigada
 from app.models.zona_riesgo import ZonaRiesgo
+from app.services.estaciones_service import ErrorModulo, fecha_desde_texto
 from app.utils import esquema_compat
-
-
-class ErrorModulo(Exception):
-    def __init__(self, mensaje, campo=None, codigo=400):
-        super().__init__(mensaje)
-        self.mensaje = mensaje
-        self.campo = campo
-        self.codigo = codigo
-
-
-def fecha_desde_texto(args, clave, etiqueta):
-    valor = str(args.get(clave) or "").strip()
-    if not valor:
-        return None
-    try:
-        return datetime.strptime(valor[:10], "%Y-%m-%d").date()
-    except ValueError:
-        raise ErrorModulo(f"{etiqueta}: usa el formato AAAA-MM-DD", clave)
 
 ESTADOS = ("ACTIVO", "CONTROLADO", "EXTINGUIDO", "CERRADO")
 GRAVEDADES = ("BAJA", "MEDIA", "ALTA", "CATASTROFICA")
