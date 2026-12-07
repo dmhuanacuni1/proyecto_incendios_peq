@@ -1,0 +1,85 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
+import MarcoAcceso from "../components/layout/MarcoAcceso";
+import CuentaPage from "../pages/usuarios/CuentaPage";
+import LoginPage from "../pages/usuarios/LoginPage";
+import RecuperarPage from "../pages/usuarios/RecuperarPage";
+import RegistroPage from "../pages/usuarios/RegistroPage";
+import RestablecerPage from "../pages/usuarios/RestablecerPage";
+import UsuariosPage from "../pages/usuarios/UsuariosPage";
+import BrigadasPage from "../pages/brigadas/BrigadasPage";
+import FrmRegBrigada from "../pages/brigadas/frmRegBrigada";
+import FrmEditarBrigada from "../pages/brigadas/frmEditarBrigada";
+import ConsultaBrigadasPage from "../pages/brigadas/ConsultaBrigadasPage";
+import IncendiosAsignadosPage from "../pages/brigadas/IncendiosAsignadosPage";
+import DashboardPage from "../pages/dashboard/DashboardPage";
+import { IncidentesPage } from "../pages/incidentes/IncidentesPage";
+import ReporteAtencionEstacionesPage from "../pages/reportes/ReporteAtencionEstacionesPage";
+
+function PantallaCarga() {
+  return <p className="cuenta estado-pantalla">Comprobando sesión…</p>;
+}
+
+const ROLES_OPERATIVOS = ["ADMINISTRADOR", "OPERADOR", "BOMBERO"];
+
+function Inicio() {
+  const { usuario, cargando } = useAuth();
+  if (cargando) return <PantallaCarga />;
+  return <Navigate to={usuario ? "/dashboard" : "/login"} replace />;
+}
+
+function RutaPrivada({ children, soloAdmin = false, roles = null }) {
+  const { usuario, cargando } = useAuth();
+  if (cargando) return <PantallaCarga />;
+  if (!usuario) return <Navigate to="/login" replace />;
+  if (soloAdmin && usuario.rol !== "ADMINISTRADOR") return <Navigate to="/dashboard" replace />;
+  if (roles && !roles.includes(usuario.rol)) return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
+function RutaPublica({ children }) {
+  const { usuario, cargando } = useAuth();
+  if (cargando) return <PantallaCarga />;
+  if (usuario) return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Inicio />} />
+      <Route element={<RutaPublica><MarcoAcceso /></RutaPublica>}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/registro" element={<RegistroPage />} />
+        <Route path="/recuperar" element={<RecuperarPage />} />
+      </Route>
+      <Route element={<MarcoAcceso />}>
+        <Route path="/restablecer/:token" element={<RestablecerPage />} />
+      </Route>
+      <Route path="/cuenta" element={<RutaPrivada><CuentaPage /></RutaPrivada>} />
+      <Route path="/dashboard" element={<RutaPrivada><DashboardPage /></RutaPrivada>} />
+
+      <Route path="/usuarios" element={<RutaPrivada soloAdmin><UsuariosPage /></RutaPrivada>} />
+
+      <Route path="/brigadas" element={<RutaPrivada roles={ROLES_OPERATIVOS}><BrigadasPage /></RutaPrivada>} />
+      <Route path="/brigadas/nueva" element={<RutaPrivada soloAdmin><FrmRegBrigada /></RutaPrivada>} />
+      <Route path="/brigadas/:idBrigada/editar" element={<RutaPrivada soloAdmin><FrmEditarBrigada /></RutaPrivada>} />
+      <Route path="/brigadas/consultar" element={<RutaPrivada roles={ROLES_OPERATIVOS}><ConsultaBrigadasPage /></RutaPrivada>} />
+      <Route path="/brigadas/incendios" element={<RutaPrivada roles={ROLES_OPERATIVOS}><IncendiosAsignadosPage /></RutaPrivada>} />
+
+      <Route path="/incidentes" element={<IncidentesPage />} />
+      <Route path="/emergencia" element={<IncidentesPage />} />
+
+      <Route
+        path="/reportes/atencion-estaciones"
+        element={
+          <RutaPrivada roles={["ADMINISTRADOR", "OPERADOR"]}>
+            <ReporteAtencionEstacionesPage />
+          </RutaPrivada>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}

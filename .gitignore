@@ -1,0 +1,30 @@
+# Entorno y secretos (nunca versionar)
+.env
+.env.local
+.env.*.local
+correo.env
+backend/correo.env
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / React (cuando se cree el frontend)
+node_modules/
+dist/
+dist-ssr/
+frontend/.vite/
+*.local
+
+# Base de datos
+database/backups/*
+!database/backups/.gitkeep
+
+# Editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
